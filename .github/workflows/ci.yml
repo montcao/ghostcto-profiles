@@ -53,3 +53,34 @@ jobs:
       - run: npm run release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Find the release this run published
+        id: published
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+        run: |
+          tag=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          commit=$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)
+          if [ "$commit" = "$SHA" ]; then
+            echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          fi
+      # The montcao-owned App ghostcto-profile-hook; its client id is public.
+      - name: Mint a token for ghostcto-plugins
+        if: steps.published.outputs.tag != ''
+        id: app-token
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          client-id: Iv23liOjmsISarVuJgQ3
+          private-key: ${{ secrets.PROFILE_SYNC_APP_PRIVATE_KEY }}
+          owner: montcao
+          repositories: ghostcto-plugins
+          permission-contents: write
+      - name: Tell ghostcto-plugins a release was published
+        if: steps.published.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          TAG: ${{ steps.published.outputs.tag }}
+        run: >
+          gh api repos/montcao/ghostcto-plugins/dispatches
+          -f event_type=profiles-released
+          -f "client_payload[tag]=$TAG"
