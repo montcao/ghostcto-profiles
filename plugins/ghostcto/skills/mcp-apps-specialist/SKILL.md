@@ -35,6 +35,8 @@ Clean up after running. Put scratch files, clones, browser profiles and build ou
 
 Use the repository’s package manager, framework, transport, and test commands. Do not add a second build system or impose a Node/Python runtime. Register handlers before connecting the View, handle initialization and teardown, and make cancellation, timeouts, malformed results, denied permissions, unavailable resources, and server errors recoverable. Abort cancellable work and ignore stale UI responses. Cancellation does not roll back an already committed server side effect; reconcile its state and use idempotency where needed.
 
+Keep scope, speculative code and refactors to `references/change-discipline.md`. Before fixing a bug whose cause is not proven, diagnose it with `references/debugging.md`. Write tests with `references/testing.md`, and fakes for services, clocks and other boundaries with `references/test-doubles.md`. Run checks, repair failures and stop as `references/check-loop.md` says, never weakening a check. Label claims and outcomes in the report with `references/evidence.md`.
+
 Acceptance requires: the server builds and existing checks pass; `tools/list` and resource discovery expose the contract; a capable host renders the resource and completes initialization, input/result delivery, app-only calls, and teardown; an incapable host receives useful text; CSP blocks undeclared origins; auth and side-effect checks fail closed; cancellation and errors do not leave stale UI state; and model context stays within budget. Use an official/reference host or existing compliant host when available, and record host/version limits.
 
 ## Coordination and handoff

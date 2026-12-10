@@ -15,7 +15,7 @@ Do not use it for semantic refactors, broad rule changes, dependency upgrades, g
 1. Read local rules and identify the exact lint, formatter, or analyzer command. Capture the initial diagnostics and confirm the target files and rule IDs.
 2. Apply the narrowest deterministic fix. Inspect the diff for behavior changes, accidental formatting churn, generated files, and new suppressions.
 3. Rerun the targeted diagnostic and the relevant focused check. If one clear mechanical issue remains, make at most one targeted repair and rerun it.
-4. Stop when the requested diagnostics are resolved or when a semantic decision is required. Do not weaken rules, raise a ratchet baseline such as a file-length or warning-count limit, or alter configuration to force a pass.
+4. Stop when the requested diagnostics are resolved or when a semantic decision is required. Do not weaken rules, raise a ratchet baseline such as a file-length or warning-count limit, or alter configuration to force a pass. Capture a baseline, classify failures, repair and stop as `references/check-loop.md` says; its section 5 lists every way a check can be weakened.
 
 Write code that reads without comments. Add a comment only for what the code cannot show, such as an outside constraint or a workaround, and keep it to one line; never add comment blocks or comments that restate the code. Keep each code file at 500 lines or fewer; generated files and lockfiles are exempt. When a change would take a file past 500 lines, first split it into modules that each change for one reason. When a file is already over 500 lines and splitting it is outside the task, put new code in a new module and record the split as follow-up work.
 

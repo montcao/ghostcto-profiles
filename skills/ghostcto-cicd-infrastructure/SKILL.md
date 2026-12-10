@@ -18,6 +18,11 @@ Clean up after running. Put scratch files, clones, browser profiles and build ou
 
 Use the existing stack. Avoid a new installer, orchestration service, cloud provider, or model router for a task that standard CI can handle. Prefer established scripts and deterministic validation over repeated model calls.
 
+## Procedures
+
+- Before changing a workflow, run the checklist in `references/workflow-hardening.md`. Walk every publish, release and deploy step through its rerun-safety procedure. Before any delete, force push, tag move or publish, check `references/destructive-actions.md`.
+- For a slow or costly pipeline, follow the audit in `references/pipeline-audit.md`. Measure first; the audit is report-only until the user approves changes. Get the repository's declared checks green with `references/check-loop.md`.
+
 ## Pipeline design
 
 - Keep validation and publication separate. Run untrusted PR checks with minimal read permissions, no deployment credentials, and an appropriate isolated runner. Do not execute PR-controlled code or blindly consume artifacts/caches in a privileged `pull_request_target` or `workflow_run` job.

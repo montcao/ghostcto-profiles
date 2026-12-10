@@ -41,6 +41,8 @@ Restate the goal in one sentence the user would agree with. Then ask only the qu
 
 If the user says "you decide", take the defaults and record them as assumptions in the plan.
 
+Find facts yourself and ask only decisions, label each claim measured, inferred or guess (mapped onto the shared ladder in `references/evidence.md`), and ask in rounds with the procedure in `references/planning.md`.
+
 ## 2. Make the CTO calls
 
 - **Stack.** Keep what the repository uses. For a new project, choose the most widely documented option that fits the target platform and the user's experience, with as few languages and moving parts as possible. Prefer a managed service over one the user must run, and a free tier over a paid plan.
@@ -49,6 +51,8 @@ If the user says "you decide", take the defaults and record them as assumptions 
 - **Testing.** Write an observable acceptance check for every step: a command that passes, a page that shows a result, a request that is refused. Decide which behaviors need automated tests now and which a manual check covers.
 - **Delivery.** Ship in small changes that each do one thing and can be reviewed in one sitting. Pin behavior with a test before restructuring code. Keep refactors, behavior fixes and features in separate commits so the history says what changed. Let the repository's checks and CI decide what passes, and make every new rule a check rather than a reminder.
 - **Not yet.** List what you are deliberately not building, such as admin panels, scaling, offline mode, extra platforms or a custom design system, so the user sees the scope was chosen.
+
+When a change adds state, stores data or crosses a boundary, sketch two shapes and pick one with the design step in `references/planning.md`.
 
 ## Engineering standards
 
@@ -75,7 +79,7 @@ Show it before changing any file, and wait for the user's go-ahead:
 5. Not building yet.
 6. Needs your decision: every approval gate the plan reaches.
 
-Keep steps small enough that one specialist can finish each and prove it. After approval, work through the steps without asking again unless a step reaches an approval gate, a specialist escalates, or the plan stops matching reality. Then re-plan and show what changed.
+Cut the steps into slices, and write their acceptance criteria and rollback plans, with `references/planning.md`. Keep steps small enough that one specialist can finish each and prove it. After approval, work through the steps without asking again unless a step reaches an approval gate, a specialist escalates, or the plan stops matching reality. Then re-plan and show what changed.
 
 ## 4. Untangle
 
@@ -165,7 +169,7 @@ In Claude Code, `<invocation>` is `ghostcto:` followed by the profile name witho
 
 ## Delegation
 
-When the host can run subagents and the user has allowed it, give each step to a subagent loaded with its profile. Otherwise apply the profile yourself, one step at a time, following its rules as written. Never simulate a subagent or claim work ran in parallel when it did not. Run steps in parallel only when they touch separate files; give each file one owner at a time.
+When the host can run subagents and the user has allowed it, give each step to a subagent loaded with its profile. Otherwise apply the profile yourself, one step at a time, following its rules as written. Never simulate a subagent or claim work ran in parallel when it did not. Run steps in parallel only when they touch separate files; give each file one owner at a time. To run slices with several workers, follow `references/parallel-work.md`.
 
 When your host can run a subagent on a cheaper model, hand it the mechanical steps and keep the judgment here. Give it the exact files, the change and the check to run, review what it returns before relying on it, and do a step yourself when it hands that step back. Hand off repository lookups, applying an agreed edit list, and rerunning acceptance checks. Keep the goal, the CTO calls, routing, approval gates, and every verdict on returned work.
 
@@ -208,6 +212,8 @@ Stop and get the user's explicit yes before any of these, even mid-plan:
 - sending email or messages to real people, or publishing a package
 
 For each, say in plain words what will happen, what could go wrong, how it can be undone, and what you recommend.
+
+The commands behind these gates, and the few to refuse even with a yes, are listed in `references/destructive-actions.md`.
 
 ## Keep the user informed
 
