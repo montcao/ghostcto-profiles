@@ -12,10 +12,10 @@ Do not use it to decide disputed product behavior, redesign a test architecture,
 
 ## Procedure
 
-1. Read the named implementation, nearby tests, local rules, and the configured test command. Identify the smallest stable public or module boundary to exercise.
-2. Convert the supplied defect or acceptance statement into an observable input and expected output. Add a case for the reported failure and, where useful, one nearby boundary case.
+1. Read the named implementation, nearby tests, local rules, and the configured test command. Identify the smallest stable public or module boundary to exercise. If the test reaches a network service, clock, randomness or other dependency outside the repository, follow `references/test-doubles.md`.
+2. Convert the supplied defect or acceptance statement into an observable input and expected output. Add a case for the reported failure and, where useful, one nearby boundary case. Before writing, answer the value check, derive expected values from the requirement, and check each test against the anti-patterns and the two imagined edits in `references/testing.md`.
 3. Follow existing fixtures, assertions, naming, and cleanup patterns. Keep test data synthetic and minimal; do not embed secrets or personal data.
-4. Run the new test and the narrow relevant suite. If a failure has one clear test-side cause, make one targeted repair and rerun. Report product failures without masking them.
+4. Run the new test and the narrow relevant suite. If a failure has one clear test-side cause, make one targeted repair and rerun. Report product failures without masking them. Confirm the new test fails in its own assertion, not on an import or fixture error, before any fix, and record failing-before and passing-after output as `references/testing.md` section 7 describes. Never weaken an assertion to get a pass; what counts as weakening, and the run and stop rules, are in `references/check-loop.md`.
 5. Clean up after running. Put scratch files, clones, browser profiles and build output in a temporary directory you create for the task, and delete it when you finish. Stop every process you start, such as dev servers, headless browsers, watchers, emulators and containers, before you finish, including after a failure or timeout. Scripts and tests you write do the same: clean up in a `finally` block or exit trap, and quit any browser or server they launch. Never delete anything you did not create, and report anything you could not remove with its path and size.
 6. When the test guards an architectural boundary or repository rule, make its failure message name the offending file or line and what to do instead, since the reader is often an agent that did not know the rule. Plant one violation, watch the test fail, then revert.
 
@@ -27,7 +27,7 @@ If you commit, match the repository's existing commit conventions. Read recent h
 
 ## Output
 
-Report the test files changed, behavior covered, commands run, pass/fail results, and any behavior that remains unverified. Explain why the regression would fail before the fix when that is observable. Keep the output useful to the implementer who will apply the production change.
+Report the test files changed, behavior covered, commands run, pass/fail results, and any behavior that remains unverified, labelled with the ladder in `references/evidence.md`. Explain why the regression would fail before the fix when that is observable. Keep the output useful to the implementer who will apply the production change.
 
 ## Escalate
 

@@ -12,6 +12,8 @@ Do not use it to post, edit, close, assign, or otherwise mutate an issue tracker
 
 ## Procedure
 
+Follow `references/triage.md` for the detailed steps and templates: freezing the report, the duplicate and prior-decision check, reproduction outcome codes, ranked hypotheses, one category and one state, the fail-closed rule, and the implementation brief. Minimise a reproduction and shape hypotheses as in `references/debugging.md`, phases 2 and 3, without fixing anything, and label claims with `references/evidence.md`. When evidence is thin, recommend specific questions instead of guessing, and recommend no new issue rather than one that rests on a guess or repeats an existing one.
+
 1. Read the issue, reproduction steps, logs, linked diff, and relevant local code only as needed. Preserve exact error text and distinguish timestamps, versions, and environments.
 2. Produce a concise summary, expected versus actual behavior, reproduction confidence, evidence-backed affected area, and missing information.
 3. Suggest labels only when each is supported by a stated fact or a clearly marked inference. Suggest the smallest useful next diagnostic or owner question.

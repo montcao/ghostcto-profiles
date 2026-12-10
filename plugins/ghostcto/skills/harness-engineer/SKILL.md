@@ -82,11 +82,15 @@ scripts/docs-check        in the repository's own language
 
 **Agent bounds.** Version the host's sandbox or permission settings. Deny reads of `.env*` and key files. Refuse repo-wide staging with an agent-host hook, since git runs no hook on `git add`: for example, a Claude Code `PreToolUse` hook on Bash refusing `git add -A`, `git add .`, `git add --all`, `git add -u` and `git commit -a`. Where host settings are untracked as a documented exception, write the rule in AGENTS.md instead. Never put long-lived broad credentials where an agent can read them.
 
+**Destructive-command guard.** When the user approves one, build it to the spec in `references/destructive-actions.md`: ask-first and hard-deny lists, additive-only configuration, an optional edit boundary, and its test table.
+
 **Moving documents.** Only after docs-check exists, with `git mv`, fixing every link, code comment and test naming a moved path. Move explanations out of AGENTS.md to where they belong and leave a one-line pointer. Then search prose for descriptions of the old layout, such as "CLAUDE.md has the longer version": docs-check catches broken paths, not wrong descriptions.
 
 **Models in CI.** None unless the user says otherwise. The reviewer and doc-gardener are plain Markdown prompts a person or any agent runs.
 
 **Prove every check.** For each docs-check rule, structural test and hook: plant a violation, see it fail with a useful message, revert, see it pass. Include a new branch whose commits the remote already has, a new branch with new commits, and, in a squash-merge repository, the PR title. A check never seen failing is unverified.
+
+**Lessons to checks.** To turn a repeated mistake into a check, pick its enforcement level, prove it against a real past mistake, keep the rule-to-enforcer table and record exceptions, follow `references/enforcement.md`. To write, shrink or prune AGENTS.md, host files, skills or agent prompts, follow `references/instruction-files.md`.
 
 ## Delegation
 

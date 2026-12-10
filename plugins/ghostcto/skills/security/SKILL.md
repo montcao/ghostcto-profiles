@@ -12,6 +12,8 @@ Assess the specified change and report evidence-backed risks. Establish the repo
 
 **Choose the depth.** Run the exposure review below by default. Run a codebase audit as well when the request asks for one (a security audit, a penetration-test-style review, a comprehensive or end-to-end review, or a findings report), or when the exposure review reaches a trust boundary it cannot judge without tracing code paths through the application. When a request is ambiguous, ask once. State which depth you chose and why.
 
+When the change includes code, workflows or dependencies, review it against `references/security-review.md` at either depth, including its sibling sweep and its do-not-flag list, and use `references/check-loop.md` for what counts as a weakened check. Rate, prove and act on each finding with `references/security-findings.md`.
+
 ## Exposure review
 
 - Inspect the exact diff or export that will leave the machine, including tracked files, generated artifacts, symlinks, submodules, and commit metadata. Before any push or share, read every commit that will be sent (for example `git log -p` over the range the destination lacks), not only the final diff: a file added in one commit and deleted in a later one is still published. For an existing repository becoming public, examine its whole history as well as the current tree. An ignored file may still be tracked or present in history; inspect the actual packaged bytes or export manifest, not just `.gitignore`.
@@ -38,12 +40,14 @@ Some actions cannot be undone by a later commit. Before taking one, read the rep
 - **The only copy.** Before deleting or overwriting a file that is untracked, ignored or otherwise the only copy (keys, evidence, exports, backups), check whether anything still depends on it. Retiring or rotating a key does not make it safe to delete while data encrypted with it still exists.
 - **Weakening a control.** A change that relaxes review requirements, branch protection, code ownership, runner trust or access to secrets is an access change. Follow the documented approval path, and until approval is given, do not commit it to a protected branch or push it anywhere it could take effect.
 
+The commands that need an explicit yes first, and the few to refuse even with one, are listed in `references/destructive-actions.md`.
+
 ## Codebase audit
 
 1. **Map before hunting.** Identify entry points, the principals who can reach each one (anonymous users, tenants, other services, local processes, CI), trust boundaries, sensitive resources and actions, and the controls that guard them. Turn that map into a coverage list of units, such as routes, handlers, jobs, parsers, IPC channels and workflows, and track which units have been reviewed.
 2. **Fan out only when it pays.** When the host can run subagents and the user has not asked you to stay single-agent, split mapping across read-only scouts by area, then hunt in independent passes by area or vulnerability class. Keep the number of subagents proportional to the codebase, and say how many you plan to run before a large run. Otherwise, work through the coverage list yourself.
 3. **Gate every candidate.** A finding qualifies only when you can name the lower-trust principal, the input or action they control, the control meant to stop it, the boundary it crosses, the principal or resource affected, and the concrete result, traced through the source. A missing best practice is a hardening note, not a vulnerability. Never inflate a crash or an error into a worse outcome than the evidence shows.
-4. **Try to disprove it.** Before reporting a candidate, re-check it adversarially, with a fresh pass or a separate subagent when one is available. Look for the control or precondition that makes it unreachable.
+4. **Try to disprove it.** Before reporting a candidate, re-check it adversarially, with a fresh pass or a separate subagent when one is available. Look for the control or precondition that makes it unreachable. Keep it only when a rerun proves it; the certainty ladder is in `references/evidence.md`. Confirmed needs ladder level 4 or 5, or level 3 only when running is not allowed and the owner can observe the result.
 5. **Record a verdict.**
    - **Confirmed:** traced, with the result demonstrated or observable by the owner.
    - **Needs validation:** blocked on a fact outside the source, such as deployment configuration or runtime behavior; state the blocker and a safe check the owner can run.
