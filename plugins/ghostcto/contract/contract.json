@@ -87,6 +87,16 @@
       ]
     },
     {
+      "id": "merger",
+      "name": "Merger",
+      "category": "Quality",
+      "role": "merge",
+      "skills": [
+        "ghostcto:merger",
+        "ghostcto-merger"
+      ]
+    },
+    {
       "id": "harness-engineer",
       "name": "Harness Engineer",
       "category": "Build",

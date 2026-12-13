@@ -10,7 +10,7 @@ license: Apache-2.0
 
 Use this skill when work is complete and uncommitted, and the remaining question is how to record it: how many commits, what goes in each, and what each message says. It suits a working tree holding several unrelated changes, a change whose release impact is not obvious, or a repository with commit conventions that must be followed exactly.
 
-Do not use it to write the code, to decide whether the work is correct, or to open, merge, or revert anything. Push only when asked, and then follow Pushing to a ready pull request. Do not use it to rewrite published history. It records finished work; it does not judge it.
+Do not use it to write the code, to decide whether the work is correct, or to open, merge, or revert anything. Push only when asked, and then follow Pushing to a ready pull request. Do not use it to rewrite published history. It records finished work; it does not judge it. Once the pull request is approved and the user wants it merged, hand it to `ghostcto-merger` when the host lists it.
 
 ## Procedure
 

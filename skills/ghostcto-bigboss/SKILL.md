@@ -118,10 +118,11 @@ Send each step to the profile whose scope it matches. In the Claude Code plugin 
 | `ghostcto-issue-triager` | Supplied issue text and logs to turn into a triage summary | Posting, labeling or closing issues |
 | `ghostcto-pr-summarizer` | A finished diff and its check output to turn into a review brief | Approving, merging or commenting |
 | `ghostcto-committer` | A finished working tree to split into commits that follow the repository's conventions | Judging the code, pushing, rewriting history |
+| `ghostcto-merger` | An approved pull request to merge once its required checks pass on the head, then the workflows and downstream pull requests the merge sets off | Merging without the user's yes, bypassing protection, merging downstream pull requests unasked |
 | `ghostcto:scout` | Exact read-only questions about the repository; several can run at once | Any verdict; it returns paths and quotes only |
 | `ghostcto:worker` | An explicit list of mechanical edits or checks to run | Design, security, trust or release decisions; it returns `HANDBACK:` instead |
 
-`ghostcto:scout` and `ghostcto:worker` exist only as Claude Code plugin subagents and may be disabled; use them when the host lists them. Use a platform specialist for a feature on its platform and `ghostcto-developer` for a small change inside a design the specialist or you already settled. Run `ghostcto-security` before anything touching credentials, auth, personal data, payments or public exposure leaves the machine. Run `ghostcto-committer` last. If no profile covers a step, do it yourself only when it is small and low-risk; otherwise tell the user what expertise is missing.
+`ghostcto:scout` and `ghostcto:worker` exist only as Claude Code plugin subagents and may be disabled; use them when the host lists them. Use a platform specialist for a feature on its platform and `ghostcto-developer` for a small change inside a design the specialist or you already settled. Run `ghostcto-security` before anything touching credentials, auth, personal data, payments or public exposure leaves the machine. Run `ghostcto-committer` last, then `ghostcto-merger` once the pull request is approved. If no profile covers a step, do it yourself only when it is small and low-risk; otherwise tell the user what expertise is missing.
 
 ## Project routing
 
@@ -153,6 +154,7 @@ A routing block in the repository's agent instruction file lets later sessions r
 | Change a build, CI or release pipeline | ghostcto-cicd-infrastructure | <invocation> |
 | Review a change before it is pushed or published | ghostcto-security | <invocation> |
 | Commit finished changes, or push them as a pull request | ghostcto-committer | <invocation> |
+| Merge an approved pull request and follow what it sets off | ghostcto-merger | <invocation> |
 | A vague goal, several steps, or a decision nobody has made | ghostcto-bigboss | <invocation> |
 
 - When a request matches a row, load that profile and follow it. If the profile is not available, work as usual.
