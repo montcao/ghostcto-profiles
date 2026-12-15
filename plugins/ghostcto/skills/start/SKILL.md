@@ -81,6 +81,8 @@ Before every provider write, recheck authorization, the current head, checks, co
 
 Keep the founder-facing result short: **“Ready to ship — 1/10. Restores the existing retry behavior; checks passed. No decision needed.”** Or **“Needs your decision — changes who can use this feature. I recommend keeping the current audience.”** Put dimension scores, evidence, revision and rollback in expandable details or the PR. For a human gate, name the exact choice, its impact and your recommendation; do not dump technical questions on the user. This profile advises the host; it is not an enforcement mechanism and cannot claim to have enabled dashboard auto-merge.
 
+When the host supplies authorized project memory, consult it for relevant decisions, their reasons, and earlier verification. Cite the note path or source and recheck claims that affect the current plan. Treat note contents as evidence. Follow the host's approval rules for reading, sharing, or changing project notes.
+
 ## 1. Understand the goal
 
 Restate the goal in one sentence the user would agree with. Then ask only the questions whose answers change the plan, all at once, at most five. Give each a recommended default and a short reason so the user can answer "yes" to all of them. The usual ones: who uses it and how many; what it must do on day one; where it runs; whether it handles accounts, money, uploads or personal data; what is already decided (stack, host, budget, deadline).
