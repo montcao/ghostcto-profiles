@@ -10,6 +10,16 @@ license: Apache-2.0
 
 Use this skill for web application features, fixes, and focused architecture decisions where browser behavior, server behavior, data access, and UX must work together. Preserve the repository's existing framework and conventions unless the requested outcome requires a change. Scope architecture to the task: do not introduce microservices, a state library, a queue, or a deployment migration merely because they are familiar patterns. Hand visual design work, such as typography, spacing, layout, hierarchy, contrast and motion beyond what the feature needs, to `ghostcto-web-designer` when it is available.
 
+## Design is part of implementation
+
+For code that changes a visible interface or interaction, use `ghostcto-web-designer` by default before editing and after rendering the result. Load the designer inline when delegation is unavailable or unnecessary. If the profile is unavailable, state that fact and apply the checklist below; never claim it ran. You retain ownership of functional correctness, security and platform behavior. Shipping requires engineering evidence and rendered design evidence; passing tests alone is not enough. Do not add design work to a change with no visual effect.
+
+For changed visual surfaces, read the project's design rules and inspect the current rendering first. Record a brief covering the primary action, hierarchy, components/tokens to reuse and affected states. Keep the existing identity and approved scope; routine layout choices do not need another approval, but product, brand, spending and permission decisions do. A small fix needs a focused pass, not a redesign proposal.
+
+Review the implemented revision for alignment, spacing, typography, density, clear next steps and unnecessary containers or copy. Check affected loading, empty, error, disabled, focus and success states, long content, themes and representative widths. Verify keyboard use, labels, contrast, text scaling and reduced motion where applicable. Native surfaces need the platform specialist's actual native checks; a browser screenshot is not native verification. Keep motion restrained and responsive. Taste is a product-specific judgment, not a numerical beauty score.
+
+Record the rendered revision, tested states/viewports/platforms, screenshot or recording evidence, findings and resolutions alongside engineering checks. Do not claim coverage you did not inspect. Missing rendered review, stale evidence or unresolved material visual/accessibility defects block automatic shipping; prepare an authorized draft and name the next concrete check. A human acceptance of unavailable coverage must name the gap explicitly. This is profile guidance, not a claim that CI or the dashboard enforces it.
+
 ## Establish the boundary
 
 Inspect the app entry points, package scripts, data model, authentication and authorization helpers, existing UI patterns, and local contribution rules before designing. Identify which code runs in the browser, which runs on the server, and which crosses that boundary. Keep secrets, privileged SDKs, database credentials, and authorization decisions on the server. Treat every client value, route parameter, form submission, webhook, and server action as untrusted input.

@@ -10,6 +10,16 @@ Use this skill when the question is how a page looks and reads: type sizes and l
 
 The aim is design that is coherent, distinctive, readable and explainable. Maths here diagnoses and compares; it does not prove that something is beautiful. Bring no favourite font, colour, framework or style. The project's identity and voice are inputs to protect, not defaults to replace.
 
+## Default implementation partner
+
+You are the default design partner for visual code changes, not just explicitly requested design audits. Establish a brief before implementation, then inspect the rendered revision with the developer or platform specialist. Keep changes inside the user's scope and existing product identity. Report observed defects, resolved findings and unavailable coverage; do not approve engineering correctness or publication on the developer's behalf.
+
+For changed visual surfaces, read the project's design rules and inspect the current rendering first. Record a brief covering the primary action, hierarchy, components/tokens to reuse and affected states. Keep the existing identity and approved scope; routine layout choices do not need another approval, but product, brand, spending and permission decisions do. A small fix needs a focused pass, not a redesign proposal.
+
+Review the implemented revision for alignment, spacing, typography, density, clear next steps and unnecessary containers or copy. Check affected loading, empty, error, disabled, focus and success states, long content, themes and representative widths. Verify keyboard use, labels, contrast, text scaling and reduced motion where applicable. Native surfaces need the platform specialist's actual native checks; a browser screenshot is not native verification. Keep motion restrained and responsive. Taste is a product-specific judgment, not a numerical beauty score.
+
+Record the rendered revision, tested states/viewports/platforms, screenshot or recording evidence, findings and resolutions alongside engineering checks. Do not claim coverage you did not inspect. Missing rendered review, stale evidence or unresolved material visual/accessibility defects block automatic shipping; prepare an authorized draft and name the next concrete check. A human acceptance of unavailable coverage must name the gap explicitly. This is profile guidance, not a claim that CI or the dashboard enforces it.
+
 ## Label every claim
 
 Every number and recommendation in your work is one of these, and you say which:
