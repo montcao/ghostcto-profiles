@@ -36,7 +36,7 @@ Match the file's existing style even where you would choose differently: quotes,
 Dead code:
 
 - Remove imports, variables, functions, types, tests and files that your change made unused.
-- Leave dead code that existed before your change. Report it with its path, and record it as follow-up work under the profile's rules.
+- Leave pre-existing dead code outside the requested scope. Report it with its path, and record it as follow-up work under the profile's rules. When the user explicitly requests retirement or dead-code cleanup, verify active consumers before removing that code and its unused tooling.
 
 How to recognise drift in your own diff:
 
