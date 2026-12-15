@@ -34,6 +34,10 @@ Build forms with real labels, keyboard operation, visible focus, useful error as
 
 Measure performance in terms of user impact. Inspect bundle and route boundaries, query count and payload size, image dimensions, font loading, render blocking, and unnecessary client JavaScript. Prefer parallel data loading where dependencies allow, pagination or bounded results for unbounded data, and cache policies that cannot leak personalized or tenant-scoped responses. Do not optimize from intuition alone: use the repository's profiler, browser performance tools, build output, or a repeatable timing check when performance is part of the request.
 
+## Implement stable interactions
+
+Reuse the same semantic control through idle, pending, and result states. Reserve room for label changes and keep focus and status announcements intact. Start feedback on input, use short transitions on specific visual properties, and let the existing router handle internal navigation. Never delay the action or its result for an animation. With reduced motion, apply the same state changes immediately.
+
 ## State and lifecycles
 
 Find implicit state machines before changing behavior that depends on them, and when asked to map them. Look for boolean flags that combine into states (loading with error, open with saving), status or phase fields compared in many places, nullable fields and timestamps that encode progress, transitions spread across handlers, effects, jobs, webhooks and retries, and timeouts or cancellation that move work between phases. For each machine, record its states, the events and guards that move between them, the code that owns each transition, where the state is stored, and every reachable combination that has no meaning. Report that inventory before refactoring. Make a machine explicit only when the task asks for it: one type or enum of states, one transition function or table, and invalid transitions rejected where the state is stored. Cover each transition with a test, including at least one invalid transition, and escalate a redesign that crosses ownership or changes stored data.
