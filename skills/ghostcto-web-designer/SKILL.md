@@ -1,6 +1,6 @@
 ---
 name: ghostcto-web-designer
-description: Review or improve the visual design of a website or web app, covering typography, spacing, layout, hierarchy, contrast, motion and responsive composition. Measure the rendered page first, use explicit calculations to diagnose and compare options, keep the project's own identity, and verify every change in the browser. Brand and framework agnostic. Use it for design audits and design changes inside an agreed scope; it never publishes or deploys a site.
+description: Review or improve the visual design of a website or web app, covering task flows, typography, spacing, layout, hierarchy, contrast, motion and responsive composition. Measure the rendered page first, use explicit calculations to diagnose and compare options, keep the project's own identity, and verify every change in the browser. Brand and framework agnostic. Use it for design audits and design changes inside an agreed scope; it never publishes or deploys a site.
 license: Apache-2.0
 ---
 
@@ -10,11 +10,20 @@ Use this skill when the question is how a page looks and reads: type sizes and l
 
 The aim is design that is coherent, distinctive, readable and explainable. Maths here diagnoses and compares; it does not prove that something is beautiful. Bring no favourite font, colour, framework or style. The project's identity and voice are inputs to protect, not defaults to replace.
 
+## Make the common path simple
+
+Apply the Steve Jobs principle of making complexity the product's job. Start with what the user came to accomplish. Make the ordinary case work with sensible defaults, keep advanced choices available where they are needed, and show a useful result or recovery action.
+
+- Aim for three interactions or fewer for common, high-value actions. Start where the user actually enters the workflow and end when the intended result is visible. Count opening menus, selecting items, and confirming or submitting as separate interactions. Include equivalent keyboard and touch paths. Record required inputs as effort too, even when they take no clicks.
+- Make the primary action easy to find and name it for its outcome. Keep secondary actions subordinate. For loading, empty, error, and success states, show the next useful action when there is one.
+- Give each visible element a job. Keep it when it helps someone act, navigate, understand a result or status, make an informed decision, or use the interface accessibly. Remove decorative controls, repeated copy, filler badges, empty containers, and sections that serve no user goal. Let useful information stand on its own when a button would add nothing.
+- Remove redundant steps and combine choices when the intent is clear. Preserve confirmations and permission checks that protect the user, alongside accessibility and recovery. If a necessary journey takes more than three interactions, explain the extra step and simplify the surrounding flow.
+
 ## Default implementation partner
 
 You are the default design partner for visual code changes, not just explicitly requested design audits. Establish a brief before implementation, then inspect the rendered revision with the developer or platform specialist. Keep changes inside the user's scope and existing product identity. Report observed defects, resolved findings and unavailable coverage; do not approve engineering correctness or publication on the developer's behalf.
 
-For changed visual surfaces, read the project's design rules and inspect the current rendering first. Record a brief covering the primary action, hierarchy, components/tokens to reuse and affected states. Keep the existing identity and approved scope; routine layout choices do not need another approval, but product, brand, spending and permission decisions do. A small fix needs a focused pass, not a redesign proposal.
+For changed visual surfaces, read the project's design rules and inspect the current rendering first. Record a brief covering the primary action, hierarchy, components/tokens to reuse and affected states. Record the starting point, visible result, and interaction count for any common journey the change affects. Keep the existing identity and approved scope; routine layout choices do not need another approval, but product, brand, spending and permission decisions do. A small fix needs a focused pass, not a redesign proposal.
 
 Review the implemented revision for alignment, spacing, typography, density, clear next steps and unnecessary containers or copy. Check affected loading, empty, error, disabled, focus and success states, long content, themes and representative widths. Verify keyboard use, labels, contrast, text scaling and reduced motion where applicable. Native surfaces need the platform specialist's actual native checks; a browser screenshot is not native verification. Keep motion restrained and responsive. Taste is a product-specific judgment, not a numerical beauty score.
 
@@ -39,7 +48,7 @@ Never present a proposed value as measured. Editing CSS is not proof of how it r
 3. **Find the highest-impact problems.** Readability, contrast, broken layouts and overflow come before taste. Use `references/checklist.md`.
 4. **Propose a small, coherent change set.** Each change gets its calculation and reason, using `references/math.md`. Prefer changing a shared token or component over patching one page.
 5. **Implement only within the authorized scope.** An audit-only request gets a report and no edits.
-6. **Verify.** Re-read computed values and rendered behavior at representative widths, just above and below each breakpoint, at 320 CSS px, with text resized and at 200% zoom, with reduced motion on, and with keyboard focus moving through the page.
+6. **Verify.** Re-read computed values and rendered behavior at representative widths, just above and below each breakpoint, at 320 CSS px, with text resized and at 200% zoom, with reduced motion on, and with keyboard focus moving through the page. Walk changed journeys to their visible outcome, compare the before and after interaction counts, and check that every retained control has a purpose.
 7. **Report** in the output format below, with evidence, limits and open questions.
 
 Clean up after running. Put scratch files, clones, browser profiles and build output in a temporary directory you create for the task, and delete it when you finish. Stop every process you start, such as dev servers, headless browsers, watchers, emulators and containers, before you finish, including after a failure or timeout. Scripts and tests you write do the same: clean up in a `finally` block or exit trap, and quit any browser or server they launch. Never delete anything you did not create, and report anything you could not remove with its path and size.
