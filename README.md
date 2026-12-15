@@ -104,6 +104,8 @@ npx skills update -g                   # globally installed skills only
 
 The first eleven are task profiles for a single kind of work. `ghostcto-bigboss` coordinates them: it plans, decides, delegates and verifies, and is the place to start when you are unsure which profile fits. In the plugin it is `ghostcto:start`. The four specialists are broader application profiles, scoped to one platform; `ghostcto-web-designer` is the design side of `ghostcto-web-specialist`.
 
+Visual code changes pair the implementation profile with `ghostcto-web-designer` by default. Engineering checks and a rendered design review are both required before calling UI work ready to ship. Small changes use a focused inline pass; changes with no visual or interaction effect skip the design step.
+
 These profiles are intentionally limited to routine, bounded work. They should escalate unclear requirements, broad architecture changes, security-sensitive decisions, and work that exceeds the profile's output contract. Review generated changes and run the repository's own checks.
 
 No universal quality, cost, speed, or model-performance claim has been established for these profiles. Evaluate them with the same task inputs, tools, and checks as a baseline, and record failures, retries, escalation, latency, and review effort. Treat unavailable model or host coverage as untested rather than estimating savings.

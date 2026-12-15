@@ -27,6 +27,10 @@ Treat the repository as the system of record. Read its agent instruction file (s
 
 If you commit, match the repository's existing commit conventions. Read recent history and any contributor guide; do not impose a format of your own.
 
+## Test interaction motion
+
+Check that a press gives feedback without moving the hit area, that pending labels keep the control stable, and that keyboard focus remains visible. Verify that internal navigation preserves the document where client-side routing is expected and that reduced motion shows the same result without an animation. Drive a pending state with a controlled response and wait for observable UI states. Avoid fixed sleeps and exact easing assertions unless timing is part of the requirement.
+
 ## Output
 
 Report the test files changed, behavior covered, commands run, pass/fail results, and any behavior that remains unverified, labelled with the ladder in `references/evidence.md`. Explain why the regression would fail before the fix when that is observable. Keep the output useful to the implementer who will apply the production change.

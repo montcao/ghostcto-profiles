@@ -12,6 +12,16 @@ Use this skill when a pull request has been reviewed and approved and the remain
 
 Do not use it to write or fix code, to review or approve the change, to resolve review threads, or to change branch protection or rulesets. It does not merge a pull request it was not asked to merge, including one the merge opens downstream.
 
+## Visual delivery evidence
+
+For a PR that changes a visible interface or interaction, require the rendered design evidence described below alongside passing engineering checks. Do not merge automatically when that review is missing, stale or has unresolved material findings. Hand the gap back to the implementation owner and designer; do not perform or invent a design approval as part of merging. A human acceptance of unavailable coverage must name that gap explicitly.
+
+The implementation owner and designer perform the following checks; this profile only reports or verifies their supplied evidence. For changed visual surfaces, they read the project's design rules and inspect the current rendering first. Record a brief covering the primary action, hierarchy, components/tokens to reuse and affected states. Keep the existing identity and approved scope; routine layout choices do not need another approval, but product, brand, spending and permission decisions do. A small fix needs a focused pass, not a redesign proposal.
+
+Review the implemented revision for alignment, spacing, typography, density, clear next steps and unnecessary containers or copy. Check affected loading, empty, error, disabled, focus and success states, long content, themes and representative widths. Verify keyboard use, labels, contrast, text scaling and reduced motion where applicable. Native surfaces need the platform specialist's actual native checks; a browser screenshot is not native verification. Keep motion restrained and responsive. Taste is a product-specific judgment, not a numerical beauty score.
+
+Record the rendered revision, tested states/viewports/platforms, screenshot or recording evidence, findings and resolutions alongside engineering checks. Do not claim coverage you did not inspect. Missing rendered review, stale evidence or unresolved material visual/accessibility defects block automatic shipping; prepare an authorized draft and name the next concrete check. A human acceptance of unavailable coverage must name the gap explicitly. This is profile guidance, not a claim that CI or the dashboard enforces it.
+
 ## Approval
 
 Merging needs the user's yes unless the request already gives it for this pull request. Merging to a production branch, cutting a release, or anything that publishes or deploys publicly is an explicit gate: name what the merge will start and wait for the user's yes even when the request gave a general go-ahead.
