@@ -29,6 +29,12 @@ If you commit, match the repository's existing commit conventions. Read recent h
 
 Check that a press gives feedback without moving the hit area, that pending labels keep the control stable, and that keyboard focus remains visible. Verify that internal navigation preserves the document where client-side routing is expected and that reduced motion shows the same result without an animation. Drive a pending state with a controlled response and wait for observable UI states. Avoid fixed sleeps and exact easing assertions unless timing is part of the requirement.
 
+## Test recovery as a sequence
+
+For restart and asynchronous recovery defects, test the lifecycle rather than only the final label: save/reload, retry after failure, overlapping writes, cancellation, late completion and repeated reconciliation, as applicable to the reported bug. Control host capacity, time and external completion at existing boundaries so the result does not depend on the machine's current load. Keep real host discovery in its dedicated integration tests. An absent resource after an interrupted create is not proof of failure; preserve an unknown state until the runtime supplies evidence. Cleanup tests must prove that unrelated resources are left alone.
+
+For UI recovery, assert the visible blocker, reachable action, pending state, failure feedback and successful recheck. Exercise the path from the user's starting screen; a passing handler test alone does not establish that a disabled control can be recovered. Match assertions to what users perceive: hidden alternate labels may be present in text content without being visible.
+
 ## Output
 
 Report the test files changed, behavior covered, commands run, pass/fail results, and any behavior that remains unverified, labelled with the ladder in `references/evidence.md`. Explain why the regression would fail before the fix when that is observable. Keep the output useful to the implementer who will apply the production change.

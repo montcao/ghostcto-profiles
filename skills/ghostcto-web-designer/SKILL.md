@@ -19,6 +19,12 @@ Apply the Steve Jobs principle of making complexity the product's job. Start wit
 - Give each visible element a job. Keep it when it helps someone act, navigate, understand a result or status, make an informed decision, or use the interface accessibly. Remove decorative controls, repeated copy, filler badges, empty containers, and sections that serve no user goal. Let useful information stand on its own when a button would add nothing.
 - Remove redundant steps and combine choices when the intent is clear. Preserve confirmations and permission checks that protect the user, alongside accessibility and recovery. If a necessary journey takes more than three interactions, explain the extra step and simplify the surrounding flow.
 
+## Make blocked states explain themselves
+
+A disabled action needs an adjacent, accessible reason and a next step when recovery is possible; a disabled button's tooltip alone is insufficient. Separate “the system is handling this” from a choice the user must make. Name what a waiting task depends on, whether it will resume automatically, and who can resolve a persistent blocker. Keep the summary short and put logs and technical evidence behind details. Do not equate issue counts, motion or agent activity with verified customer outcomes.
+
+Before introducing colors, dimensions or overrides, inspect both the project's design tokens and the checks that enforce them. Extend the shared tokens where needed and verify their theme behavior rather than patching raw values into one screen. Mockup labels, identities, metrics and progress estimates remain examples until backed by real application data.
+
 ## Interaction motion
 
 Give feedback as soon as the user presses. Keep the control, its position, and its hit area steady while its label or status changes. Reserve room for pending and error states that would move nearby controls. Keep the navigation frame steady and let incoming content settle with a short, subtle transition. Use motion to connect an action to its result. Respect reduced motion and make the result clear in the final still frame.

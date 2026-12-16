@@ -49,6 +49,12 @@ In a desktop app, look in app, window and session lifecycles, background workers
 
 Follow platform conventions for menus, dialogs, focus, window sizing, title bars, shortcuts, drag/drop, notifications, context menus, and reduced motion/high contrast. Ensure keyboard-only operation, visible focus, semantic labels, screen-reader behavior, scalable text, and localization. Test on each supported OS and with a fresh profile, upgraded profile, offline state, sleep/wake, multiple windows, and failed permission or update flows.
 
+## Verify native behavior in the reported state
+
+For window chrome and OS integrations, reproduce the relevant state on the actual desktop: for example screen sharing, full screen, an open modal, display scaling or minimize/restore. An accessibility node, a successful API call or a browser mock does not prove that the control is visible and usable. Check the rendered result and the resulting native action separately. Use the supported platform API first; do not conclude that another offset or visibility flag fixes an OS-owned overlay without observing it.
+
+Distinguish native controls from app-rendered controls invoking native actions. If the user explicitly requires native controls, a lookalike is not an equivalent implementation: report the observed platform limitation and obtain agreement before substituting it. Any agreed custom controls still need narrow, validated native commands and coverage for focus, modals, full screen and keyboard access. Before refreshing a live development app, identify its checkout and processes and check for active work; do not stop someone else's workers to refresh the shell.
+
 ## Packaging and release
 
 Build reproducibly for each target, pin and audit dependencies, minimize bundled privileges, and produce signed artifacts with provenance. Preserve the repository’s existing signing, release, and approval authority; never disable verification, notarization, policy checks, or update safeguards to make a build pass. Design updates as authenticated, rollback-aware migrations with clear user messaging; verify signatures and metadata before installation, and keep platform-specific update constraints explicit. Treat installers, auto-updaters, native modules, and embedded runtimes as part of the attack surface.

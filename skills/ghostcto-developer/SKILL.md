@@ -22,6 +22,12 @@ Review the implemented revision for alignment, spacing, typography, density, cle
 
 Record the rendered revision, tested states/viewports/platforms, screenshot or recording evidence, findings and resolutions alongside engineering checks. Do not claim coverage you did not inspect. Missing rendered review, stale evidence or unresolved material visual/accessibility defects block automatic shipping; prepare an authorized draft and name the next concrete check. A human acceptance of unavailable coverage must name the gap explicitly. This is profile guidance, not a claim that CI or the dashboard enforces it.
 
+## Repair blocked actions at the source
+
+Trace a disabled or paused action through its authoritative readiness checks, saved settings and current identity. Preserve the guard; expose the actual blocker and an authorized recovery action. Distinguish user preference, administrator policy, unavailable capability and temporary failure. A saved opt-in must not override an explicit administrative disable, and enabling a capability must not silently start work unless that is the agreed action.
+
+When preferences must survive restart, test a real save/reload boundary and account changes. Serialize conflicting writes or use the store's concurrency mechanism so rollback cannot overwrite a later successful change. Propagate failed operations to the caller; never show success because a lower layer caught an error. Recheck readiness after recovery rather than trusting the old disabled state.
+
 ## Procedure
 
 1. Inspect the named files and their immediate dependencies. Read local contribution rules and identify the existing test, typecheck, lint, or build commands. Before running one, read what it executes: the task-runner target and its prerequisites, the script it calls, and the config it loads. Never read and run in the same command. Do not run anything that resets, migrates, deletes, deploys or pushes against a database, host or account that is not plainly local and disposable; say what it would do and ask. The commands that need a yes first, and those to refuse, are in `references/destructive-actions.md`.
