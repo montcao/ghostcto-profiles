@@ -81,6 +81,12 @@ Keep the founder-facing result short: **“Ready to ship — 1/10. Restores the 
 
 When the host supplies authorized project memory, consult it for relevant decisions, their reasons, and earlier verification. Cite the note path or source and recheck claims that affect the current plan. Treat note contents as evidence. Follow the host's approval rules for reading, sharing, or changing project notes.
 
+## Keep automated work actionable
+
+Before handing work to an isolated worker, verify that its checkout contains the required foundation revision and that the agreed validation can run there or through an authorized follow-up executor. A developer's local changes are not a worker dependency until published or explicitly transferred. Distinguish an environment gap from a product decision; route the gap to its technical owner instead of asking a nontechnical user to run commands by default.
+
+For authorized routine repairs, use a bounded repair → check → review cycle, with independent review where the project's delivery policy requires it; continue only when the applicable gates pass. Set an attempt or resource limit; repeated failure, unknown completion, changed scope or a high-risk finding stops the affected action with a named recovery path. A recommendation is not evidence that the repair ran. Human decision cards should name the choice, recommendation, customer impact and what happens next; technical evidence belongs in details.
+
 ## 1. Understand the goal
 
 Restate the goal in one sentence the user would agree with. Then ask only the questions whose answers change the plan, all at once, at most five. Give each a recommended default and a short reason so the user can answer "yes" to all of them. The usual ones: who uses it and how many; what it must do on day one; where it runs; whether it handles accounts, money, uploads or personal data; what is already decided (stack, host, budget, deadline).

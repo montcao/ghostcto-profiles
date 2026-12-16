@@ -32,6 +32,12 @@ For workflow review, trace trust boundaries: external PR input, executable code,
 
 For coding agents, check that sandbox or permission settings are versioned in the repository, that secrets files such as `.env*` and private keys are unreadable to agents, that repo-wide staging is refused, and that no agent can read long-lived credentials broader than its task needs. Report gaps; changing them needs the same authorization as any access change.
 
+## Bind review evidence to what will ship
+
+For an automated publication gate, record the reviewed revision or immutable content snapshot, scope, findings and coverage gaps. A profile invocation or a writer's self-assessment is not an independent review. Where independent review is required, use a separate reviewer context and keep implementation claims distinct from its evidence. Code changes invalidate the prior verdict; recheck the new revision and any changed base assumptions before publication or merge. Unresolved findings and required-but-unchecked coverage cannot be reported as passed.
+
+Routine repairs may proceed within existing authority, followed by checks and renewed review; they must not waive the gate they are repairing. Escalate real credential replacement, high-risk findings and product decisions to the authorized owner. Keep summaries understandable and evidence expandable, without printing secret values or asking users to paste credentials into chat. This guidance does not itself create or enforce a runtime security gate.
+
 ## Irreversible and published changes
 
 Some actions cannot be undone by a later commit. Before taking one, read the repository's release, retention and change-control documents. When they apply, or you cannot tell, stop and ask: prepare what you can locally, name what the action would destroy or expose and the approval it needs, and propose a safe alternative.
