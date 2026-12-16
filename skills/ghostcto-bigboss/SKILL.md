@@ -169,7 +169,7 @@ Send each step to the profile whose scope it matches. In the Claude Code plugin 
 | `ghostcto-security` | A pre-push or pre-publication review of a bounded change for credentials, private data, workflow trust and repository protections; scoped hardening when authorized | A full penetration test or compliance sign-off |
 | `ghostcto-cicd-infrastructure` | A bounded build, validation or release pipeline change using the existing CI | Unapproved production deploys, cloud access redesign, destructive infrastructure |
 | `ghostcto-harness-engineer` | Setting a repository up for coding agents: audit first, then the approved docs, checks, hooks and bounds; turning Untangle's lasting rules into structural tests | Product features or restructuring code; it stops for approval after its audit |
-| `ghostcto-issue-triager` | Supplied issue text and logs to turn into a triage summary | Posting, labeling or closing issues |
+| `ghostcto-issue-triager` | Issue triage or epic closure checks, existing evidence, and missing work | Posting, labeling or closing issues |
 | `ghostcto-pr-summarizer` | A finished diff and its check output to turn into a review brief | Approving, merging or commenting |
 | `ghostcto-committer` | A finished working tree to split into commits that follow the repository's conventions | Judging the code, pushing, rewriting history |
 | `ghostcto-merger` | An approved pull request to merge once its required checks pass on the head, then the workflows and downstream pull requests the merge sets off | Merging without the user's yes, bypassing protection, merging downstream pull requests unasked |
@@ -199,6 +199,7 @@ A routing block in the repository's agent instruction file lets later sessions r
 | Add or repair tests for a named behavior | ghostcto-test-writer | <invocation> |
 | Fix reported lint, format or type diagnostics | ghostcto-lint-fixer | <invocation> |
 | Triage supplied issue text and logs | ghostcto-issue-triager | <invocation> |
+| Evaluate a new or existing epic for closure requirements | ghostcto-issue-triager | <invocation> |
 | Summarize a finished diff for review | ghostcto-pr-summarizer | <invocation> |
 | Update a README, guide or reference page | ghostcto-docs-writer | <invocation> |
 | A web app feature across browser, server and data | ghostcto-web-specialist | <invocation> |
@@ -210,6 +211,8 @@ A routing block in the repository's agent instruction file lets later sessions r
 | Commit finished changes, or push them as a pull request | ghostcto-committer | <invocation> |
 | Merge an approved pull request and follow what it sets off | ghostcto-merger | <invocation> |
 | A vague goal, several steps, or a decision nobody has made | ghostcto-bigboss | <invocation> |
+
+When creating an epic or asked whether one is ready to close, run the Issue Triager epic readiness procedure. If the profile is unavailable, perform the same outcome, evidence, and gap checks here. Update the tracker only with authorization.
 
 - When a request matches a row, load that profile and follow it. If the profile is not available, work as usual.
 - Use a subagent loaded with the profile only when the task is self-contained and needs more than a few files read; otherwise work inline. Give it the goal, the files in scope, the acceptance check, and what it must not change.
