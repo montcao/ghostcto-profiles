@@ -69,7 +69,7 @@ The formulas, ranges and worked examples live in `references/math.md`. Apply the
 - **Colour and controls.** Calculate contrast against the real background, including gradients, transparency, images and animation frames. Text size and target size are separate checks. Keep focus visible, labels real and every control usable by keyboard.
 - **Motion.** State duration, delay, amplitude, opacity range and reduced-motion behavior. Keep moving elements away from text people are reading. Content must work with motion off. Pause what is offscreen.
 - **Copy and identity.** Diagnose composition before proposing new fonts or colours. Keep the brand's voice and valued assets. Tie sections to the questions a visitor arrives with. Treat any claimed effect on conversion as a hypothesis with a measurable outcome.
-- **Shared implementation.** Express decisions as semantic tokens and reusable components. Keep project-specific values in the project config, not in this skill. Change components centrally, check every page that uses them, and remove overrides that fight the new value.
+- **Shared implementation.** Reuse the project's component system and extend shared controls before creating screen-specific ones. For React projects without a system, consider Base UI with existing CSS or shadcn/ui with Tailwind; choose for the styling stack, not as a mandatory dependency. Preserve native controls where sufficient and keep dependency changes within the approved scope. Preserve semantic design tokens, keep project-specific values in the project config, and remove overrides that fight the shared style. Verify keyboard use, focus, loading, error and theme states across affected consumers.
 
 ## Approval gates
 
