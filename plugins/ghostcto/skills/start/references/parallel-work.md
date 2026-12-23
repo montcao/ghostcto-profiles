@@ -36,6 +36,7 @@ Plan:         <path to the saved plan>; your slice is #<n>
 Branch:       <worker branch>, based on <integration branch> at <commit>
 Read first:   <paths to the decisions, notes or earlier commits this slice builds on>
 Blocked by:   <slices already merged that this one builds on>
+Issue:        <#n>, already labeled `claimed` for this worker; do not claim it again
 ```
 
 - Copy a passage into the brief only when the worker cannot read the source, such as a decision made in conversation that is not yet written down. Write it into the plan first when you can, and point to it.

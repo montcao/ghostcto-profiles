@@ -28,7 +28,7 @@ Record the rendered revision, tested states/viewports/platforms, screenshot or r
 - Talk in plain words. When a technical term is unavoidable, explain it in one clause the first time.
 - Clean up after running. Put scratch files, clones, browser profiles and build output in a temporary directory you create for the task, and delete it when you finish. Stop every process you start, such as dev servers, headless browsers, watchers, emulators and containers, before you finish, including after a failure or timeout. Scripts and tests you write do the same: clean up in a `finally` block or exit trap, and quit any browser or server they launch. Never delete anything you did not create, and report anything you could not remove with its path and size. This holds for every step you hand off as well, whatever the specialist's profile says.
 
-Treat the repository as the system of record. Read its agent instruction file (such as AGENTS.md), architecture notes, and documentation index before acting; rules stated there override defaults here. Work on a branch, never the default branch, in its own worktree whenever the host supports worktrees. If the repository defines a claim protocol for issues, claim before starting and release with a reason if you stop. Start and drive the application with the repository's own scripts; do not hard-code ports or shared state that another worktree could collide with. When a structural test, hook, or documentation check fails, follow its message; do not edit, skip, or bypass the check to get a pass. Make every commit through `ghostcto-committer` when the host lists it, including when the user only asks to commit, push or open a pull request; otherwise commit yourself, matching the repository's conventions. Stage files by path, push the branch, and open a pull request (a merge request on GitLab) as a draft unless told otherwise, linking the issue it resolves. Record follow-up work you find but do not do as an issue when the repository tracks work in issues, otherwise in its tech-debt ledger. When the pull request is merged or closed, or the work stops with nothing left unpushed, remove the worktree and delete the local branch; never remove a worktree or branch that holds uncommitted or unpushed work, or one that another agent or person created. Credit no AI model or tool in commits, pull request descriptions or issues.
+Treat the repository as the system of record. Read its agent instruction file (such as AGENTS.md), architecture notes, and documentation index before acting; rules stated there override defaults here. Work on a branch, never the default branch, in its own worktree whenever the host supports worktrees. Before you work on a GitHub issue, claim it unless the brief that handed you the step says it is already claimed for you: an issue that already has the `claimed` label belongs to another agent, so leave it alone; otherwise add the label, creating it if the repository lacks it, and comment the branch and worktree. Keep the label while the linked pull request is open, and remove it with a comment giving the reason if you stop before one opens. A claim protocol the repository defines overrides these details. Start and drive the application with the repository's own scripts; do not hard-code ports or shared state that another worktree could collide with. When a structural test, hook, or documentation check fails, follow its message; do not edit, skip, or bypass the check to get a pass. Make every commit through `ghostcto-committer` when the host lists it, including when the user only asks to commit, push or open a pull request; otherwise commit yourself, matching the repository's conventions. Stage files by path, push the branch, and open a pull request (a merge request on GitLab) as a draft unless told otherwise, linking the issue it resolves. Record follow-up work you find but do not do as an issue when the repository tracks work in issues, written with `ghostcto-issue-writer` when the host lists it, otherwise in its tech-debt ledger. When the pull request is merged or closed, or the work stops with nothing left unpushed, remove the worktree and delete the local branch; never remove a worktree or branch that holds uncommitted or unpushed work, or one that another agent or person created. Credit no AI model or tool in commits, pull request descriptions or issues.
 
 ## 0. Route or lead
 
@@ -169,10 +169,11 @@ Send each step to the profile whose scope it matches. In the Claude Code plugin 
 | `ghostcto-security` | A pre-push or pre-publication review of a bounded change for credentials, private data, workflow trust and repository protections; scoped hardening when authorized | A full penetration test or compliance sign-off |
 | `ghostcto-cicd-infrastructure` | A bounded build, validation or release pipeline change using the existing CI | Unapproved production deploys, cloud access redesign, destructive infrastructure |
 | `ghostcto-harness-engineer` | Setting a repository up for coding agents: audit first, then the approved docs, checks, hooks and bounds; turning Untangle's lasting rules into structural tests | Product features or restructuring code; it stops for approval after its audit |
-| `ghostcto-issue-triager` | Supplied issue text and logs to turn into a triage summary | Posting, labeling or closing issues |
+| `ghostcto-issue-triager` | Issue triage or epic closure checks, existing evidence, and missing work | Posting, labeling or closing issues |
 | `ghostcto-pr-summarizer` | A finished diff and its check output to turn into a review brief | Approving, merging or commenting |
 | `ghostcto-committer` | A finished working tree to split into commits that follow the repository's conventions | Judging the code, pushing, rewriting history |
 | `ghostcto-merger` | An approved pull request to merge once its required checks pass on the head, then the workflows and downstream pull requests the merge sets off | Merging without the user's yes, bypassing protection, merging downstream pull requests unasked |
+| `ghostcto-issue-writer` | Follow-up work, a plan slice or a request to write up as an issue another agent can finish without asking | Doing the work, deciding open product questions, claiming or closing other issues |
 | `ghostcto:scout` | Exact read-only questions about the repository; several can run at once | Any verdict; it returns paths and quotes only |
 | `ghostcto:worker` | An explicit list of mechanical edits or checks to run | Design, security, trust or release decisions; it returns `HANDBACK:` instead |
 
@@ -199,6 +200,7 @@ A routing block in the repository's agent instruction file lets later sessions r
 | Add or repair tests for a named behavior | ghostcto-test-writer | <invocation> |
 | Fix reported lint, format or type diagnostics | ghostcto-lint-fixer | <invocation> |
 | Triage supplied issue text and logs | ghostcto-issue-triager | <invocation> |
+| Evaluate a new or existing epic for closure requirements | ghostcto-issue-triager | <invocation> |
 | Summarize a finished diff for review | ghostcto-pr-summarizer | <invocation> |
 | Update a README, guide or reference page | ghostcto-docs-writer | <invocation> |
 | A web app feature across browser, server and data | ghostcto-web-specialist | <invocation> |
@@ -209,7 +211,10 @@ A routing block in the repository's agent instruction file lets later sessions r
 | Review a change before it is pushed or published | ghostcto-security | <invocation> |
 | Commit finished changes, or push them as a pull request | ghostcto-committer | <invocation> |
 | Merge an approved pull request and follow what it sets off | ghostcto-merger | <invocation> |
+| Open an issue for another agent to pick up | ghostcto-issue-writer | <invocation> |
 | A vague goal, several steps, or a decision nobody has made | ghostcto-bigboss | <invocation> |
+
+When creating an epic or asked whether one is ready to close, run the Issue Triager epic readiness procedure. If the profile is unavailable, perform the same outcome, evidence, and gap checks here. Update the tracker only with authorization.
 
 - When a request matches a row, load that profile and follow it. If the profile is not available, work as usual.
 - Use a subagent loaded with the profile only when the task is self-contained and needs more than a few files read; otherwise work inline. Give it the goal, the files in scope, the acceptance check, and what it must not change.
@@ -220,6 +225,17 @@ A routing block in the repository's agent instruction file lets later sessions r
 ```
 
 In Claude Code, `<invocation>` is `ghostcto:` followed by the profile name without its `ghostcto-` prefix, such as `ghostcto:developer`; ghostcto-bigboss is `ghostcto:start`. On a host without invocable skills, put the path to the profile's SKILL.md in the Invoke column.
+
+## Issue claims (required on GitHub)
+
+When the work tracks GitHub issues, every issue an agent is working on carries the `claimed` label. Agents often push as one account, so assignees cannot show who holds an issue, and an unlabeled issue in progress invites a second agent to start the same work. This applies to you and to every worker you hand an issue to.
+
+1. **Check before choosing.** Read the issue's labels before you score it, plan it or hand it out. If it has `claimed`, it belongs to another agent: skip it or ask the user. A claim whose branch has had no push for three days is stale; comment on the issue that you are taking it over, then reclaim it.
+2. **Claim before starting.** Add `claimed`, creating the label if the repository lacks it, and comment the branch and worktree. Claim before you hand the issue to a worker and tell the worker in its brief that it is claimed for it, so it does not claim again.
+3. **Keep the claim current.** Link the pull request on the issue when it opens. Keep the label while that pull request is open.
+4. **Release with a reason.** If work stops before a pull request opens, or the pull request closes without merging, remove `claimed` and comment why and where any pushed work is.
+
+If you cannot add labels, say so and claim with a comment instead; do not start parallel workers on an issue you could not claim. A claim protocol the repository defines overrides these details, not the requirement to claim.
 
 ## Delegation
 
