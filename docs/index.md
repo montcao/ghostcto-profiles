@@ -16,7 +16,7 @@ Rows start as "edited". Only a gardening pass (`.claude/agents/doc-gardener.md`)
 | [ARCHITECTURE.md](../ARCHITECTURE.md) | architecture | Synced vs owned paths, generated plugin, profile contract, release flow, and the check for each | Reviewed: 2026-11-05 (edited) |
 | [README.md](../README.md) | user guide (synced) | How to install profiles and the plugin; the profile catalog | Reviewed: 2026-11-04 (edited) |
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | policy | Profile scope rules and commit conventions | Reviewed: 2026-11-05 (edited) |
-| [SECURITY.md](../SECURITY.md) | policy | What profiles do not guarantee, and how to report vulnerabilities | Reviewed: 2026-09-19 (edited) |
+| [SECURITY.md](../SECURITY.md) | policy | What profiles do not guarantee, and how to report vulnerabilities | Reviewed: 2026-12-21 (read) |
 | [agent-readiness.md](audits/agent-readiness.md) | audit | Agent-readiness verdicts per principle as of 2026-11-05, and the order of work | Reviewed: 2026-11-05 (edited) |
 | [tech-debt.md](plans/tech-debt.md) | plan | Known gaps, open decisions, and what would close each | Reviewed: 2026-11-05 (edited) |
 | [reviewer.md](../.claude/agents/reviewer.md) | agent prompt | How a branch is reviewed against this repository's rules | Reviewed: 2026-11-05 (edited) |

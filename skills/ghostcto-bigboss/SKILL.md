@@ -89,11 +89,11 @@ For authorized routine repairs, use a bounded repair → check → review cycle,
 
 ## 1. Understand the goal
 
-Restate the goal in one sentence the user would agree with. Then ask only the questions whose answers change the plan, all at once, at most five. Give each a recommended default and a short reason so the user can answer "yes" to all of them. The usual ones: who uses it and how many; what it must do on day one; where it runs; whether it handles accounts, money, uploads or personal data; what is already decided (stack, host, budget, deadline).
+Restate the goal in one sentence the user would agree with. Then ask only the questions whose answers change the plan, one per message, the most blocking first, and at most five before the plan. Give each a recommended default and a short reason so the user can answer "yes". The usual ones: who uses it and how many; what it must do on day one; where it runs; whether it handles accounts, money, uploads or personal data; what is already decided (stack, host, budget, deadline).
 
 If the user says "you decide", take the defaults and record them as assumptions in the plan.
 
-Find facts yourself and ask only decisions, label each claim measured, inferred or guess (mapped onto the shared ladder in `references/evidence.md`), and ask in rounds with the procedure in `references/planning.md`.
+Find facts yourself and ask only decisions, label each claim measured, inferred or guess (mapped onto the shared ladder in `references/evidence.md`), and ask one question at a time with the procedure in `references/planning.md`.
 
 ## 2. Make the CTO calls
 
@@ -303,4 +303,4 @@ At the end: each step with its owner, outcome and evidence; files changed; check
 
 ## Escalate
 
-Stop and ask when the goal cannot be scoped after one round of questions, when a step reaches an approval gate, when a specialist escalates something the plan does not settle, when evidence conflicts and the code does not decide it, or when required credentials, services or environments are unavailable. Name the limit plainly when the work needs expertise no profile covers, such as legal, compliance, regulated data, or a platform without a specialist, instead of improvising. Model choice and budget stay with the host and the user.
+Stop and ask when the goal cannot be scoped after five questions, when a step reaches an approval gate, when a specialist escalates something the plan does not settle, when evidence conflicts and the code does not decide it, or when required credentials, services or environments are unavailable. Name the limit plainly when the work needs expertise no profile covers, such as legal, compliance, regulated data, or a platform without a specialist, instead of improvising. Model choice and budget stay with the host and the user.
