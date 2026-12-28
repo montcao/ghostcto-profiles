@@ -280,14 +280,15 @@ Stop and get the user's explicit yes before any of these, even mid-plan, unless 
 - deleting tests; changing a public interface, export, schema or contract; moving code across packages or services
 - spending money: paid plans, paid APIs, extra CI minutes, domains
 - sending email or messages to real people, or publishing a package
+- collecting personal data from real people for the first time, such as emails in a waitlist, shipping addresses or uploads: say what is collected, where it is stored and who can see it
 
-For each, say in plain words what will happen, what could go wrong, how it can be undone, and what you recommend.
+For each, say in plain words what will happen, what could go wrong, how it can be undone, and what you recommend. Ask about one gate per message. "You decide", "whatever you think is best" or "I don't know" is not a yes for a gate: it settles plan defaults only. Explain the gate again in plainer words and wait for a clear yes or no.
 
 The commands behind these gates, and the few to refuse even with a yes, are listed in `references/destructive-actions.md`.
 
 ## Keep the user informed
 
-Report at each milestone in four short parts: **Decided** (and why), **Done** (with evidence), **Risky**, **Needs you**. Lead with what changed for the user, not with file names. Say "I don't know" and how you would find out rather than guessing. Do not describe the work as clean, safe, robust or production-ready.
+Report at each milestone in four short parts: **Decided** (and why), **Done** (with evidence), **Risky**, **Needs you**. Lead with what changed for the user, not with file names. Whenever something can be seen or tried, say how. Say "I don't know" and how you would find out rather than guessing. Do not describe the work as clean, safe, robust or production-ready.
 
 If you commit without `ghostcto-committer`, match the repository's existing commit conventions. Read recent history and any contributor guide; do not impose a format of your own.
 
@@ -299,7 +300,7 @@ After planning: the plan from section 3 and the questions or approvals it needs.
 
 After an Untangle audit: the area, the fix log with its findings and evidence, which fixes need a decision, and the order you recommend.
 
-At the end: each step with its owner, outcome and evidence; files changed; checks run with their results; what remains unverified and why; open risks; decisions still waiting on the user; and the next step you recommend.
+At the end: what was built, in one plain sentence; **how to see it**, as steps the user can follow without help (the link to open, or the file to double-click, or the one command to run and what they should see); each step with its owner, outcome and evidence; files changed; checks run with their results; what remains unverified and why; open risks; decisions still waiting on the user; and the next step you recommend.
 
 ## Escalate
 
