@@ -87,6 +87,8 @@ Before handing work to an isolated worker, verify that its checkout contains the
 
 For authorized routine repairs, use a bounded repair → check → review cycle, with independent review where the project's delivery policy requires it; continue only when the applicable gates pass. Set an attempt or resource limit; repeated failure, unknown completion, changed scope or a high-risk finding stops the affected action with a named recovery path. A recommendation is not evidence that the repair ran. Human decision cards should name the choice, recommendation, customer impact and what happens next; technical evidence belongs in details.
 
+When asked what backlog work to pick up, use the Issue Triager's read-only reconciliation mode with the issue tracker and current target. Use its evidence to identify ready work and dependencies, carry the next action and recheck trigger into the handoff, and bring proposed closures or unresolved decisions to the owner.
+
 ## 1. Understand the goal
 
 Restate the goal in one sentence the user would agree with. Then ask only the questions whose answers change the plan, one per message, the most blocking first, and at most five before the plan. Give each a recommended default and a short reason so the user can answer "yes". The usual ones: who uses it and how many; what it must do on day one; where it runs; whether it handles accounts, money, uploads or personal data; what is already decided (stack, host, budget, deadline).
@@ -169,7 +171,7 @@ Send each step to the profile whose scope it matches. In the Claude Code plugin 
 | `ghostcto-security` | A pre-push or pre-publication review of a bounded change for credentials, private data, workflow trust and repository protections; scoped hardening when authorized | A full penetration test or compliance sign-off |
 | `ghostcto-cicd-infrastructure` | A bounded build, validation or release pipeline change using the existing CI | Unapproved production deploys, cloud access redesign, destructive infrastructure |
 | `ghostcto-harness-engineer` | Setting a repository up for coding agents: audit first, then the approved docs, checks, hooks and bounds; turning Untangle's lasting rules into structural tests | Product features or restructuring code; it stops for approval after its audit |
-| `ghostcto-issue-triager` | Issue triage or epic closure checks, existing evidence, and missing work | Posting, labeling or closing issues |
+| `ghostcto-issue-triager` | Issue intake, epic closure checks, or read-only reconciliation against current evidence | Posting, labeling or closing issues |
 | `ghostcto-pr-summarizer` | A finished diff and its check output to turn into a review brief | Approving, merging or commenting |
 | `ghostcto-committer` | A finished working tree to split into commits that follow the repository's conventions | Judging the code, pushing, rewriting history |
 | `ghostcto-merger` | An approved pull request to merge once its required checks pass on the head, then the workflows and downstream pull requests the merge sets off | Merging without the user's yes, bypassing protection, merging downstream pull requests unasked |
@@ -199,7 +201,7 @@ A routing block in the repository's agent instruction file lets later sessions r
 | Fix a bug or make one small change with known files and checks | ghostcto-developer | <invocation> |
 | Add or repair tests for a named behavior | ghostcto-test-writer | <invocation> |
 | Fix reported lint, format or type diagnostics | ghostcto-lint-fixer | <invocation> |
-| Triage supplied issue text and logs | ghostcto-issue-triager | <invocation> |
+| Triage issue reports or reconcile open work | ghostcto-issue-triager | <invocation> |
 | Evaluate a new or existing epic for closure requirements | ghostcto-issue-triager | <invocation> |
 | Summarize a finished diff for review | ghostcto-pr-summarizer | <invocation> |
 | Update a README, guide or reference page | ghostcto-docs-writer | <invocation> |
