@@ -162,6 +162,21 @@ Slice 2: one fixed slot can be booked
 
 These criteria go into the brief's Acceptance line. A change to a test, a check, a threshold or a suppression made to reach a pass is reported on its own line, and is sent back unless the plan allowed it.
 
+### Example: a first waitlist
+
+Agree on these outcomes before implementation. Use synthetic email addresses in an authorized local or preview environment with the real signup path and an isolated instance of the intended storage. Use an authorized read of that store to verify results.
+
+| Criterion | What counts as passing | Evidence owner |
+| --- | --- | --- |
+| Valid signup | Submit a fresh valid email through the form. The page confirms success and a separate read of the test store finds exactly one matching record. | `ghostcto-web-specialist` |
+| Invalid signup | Submit an empty and a malformed email. The form explains how to correct each input. Send both to the server through the normal integration test boundary and verify it rejects them and stores neither. | `ghostcto-test-writer` |
+| Duplicate signup | Submit the same address twice and check the agreed user-visible response. Read the store and confirm just one matching record. Cover overlapping submissions if the feature can receive them. | `ghostcto-test-writer` |
+| Personal data | Identify what is collected, where it goes, and who can read it. Verify a visitor cannot read stored emails and that public responses and application logs do not expose submitted addresses or storage credentials. Record any unreviewed surfaces. | `ghostcto-security` |
+| Mobile | At a representative narrow viewport, fill and submit the actual form. The label, input, button, error and success feedback remain visible and usable without horizontal scrolling. | `ghostcto-web-designer` |
+| Keyboard | With the keyboard alone, reach the labeled field and submit control with visible focus, submit invalid input, correct it, and reach confirmation. | `ghostcto-web-designer` |
+
+Keep test evidence free of real personal data. Get the builder's explicit approval before opening collection to real visitors or making the site public. Explain what information will be collected, where it will be stored, and who can access it.
+
 ## 8. Write a rollback plan
 
 Every slice that touches data, a schema, configuration, infrastructure, authentication, money, anything public, or state other people share needs a rollback plan before it starts. For other slices, "revert the commit" is enough, and you say so.

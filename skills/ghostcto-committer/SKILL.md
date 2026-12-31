@@ -41,6 +41,8 @@ Never credit an AI model or tool: no `Co-Authored-By` trailer for a model, no `G
 
 ## Pushing to a ready pull request
 
+For an evidence-backed handoff, carry the criterion results, tested revisions and environments, and pending reviews or approvals into the pull request. Keep a pull request with failed or unverified required checks in draft.
+
 Every push to a ready pull request starts the repository's full CI run. On a paid plan that spends billed minutes; on a free plan it still spends shared runner time and makes reviewers wait in the queue. Treat a push to a ready pull request as a cost whether or not anyone is billed for it.
 
 1. Before marking a pull request ready (`gh pr ready`), run the checks the repository runs locally: its pre-push hook, the test files that cover the changed code, and its format and docs checks. The first CI run after ready should be the one that passes, not the first of several.

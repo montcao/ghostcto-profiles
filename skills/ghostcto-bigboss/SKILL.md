@@ -135,6 +135,12 @@ Show it before changing files. Wait for the user's go-ahead unless the issue-sco
 
 Cut the steps into slices, and write their acceptance criteria and rollback plans, with `references/planning.md`. Keep steps small enough that one specialist can finish each and prove it. After approval, work through the steps without asking again unless a step reaches an approval gate, a specialist escalates, or the plan stops matching reality. Then re-plan and show what changed.
 
+### Quality checks for beginner builds
+
+Before implementation, turn the approved goal into numbered, observable acceptance criteria. For each criterion, name the expected result, how to check it, the target environment, and the profile responsible for producing evidence. Use the waitlist example in `references/planning.md` for a signup slice. Give the same criteria to the implementer and reviewers.
+
+Route implementation to the platform specialist or `ghostcto-developer` for a bounded change. Route regression and integration coverage to `ghostcto-test-writer`, rendered web checks to `ghostcto-web-designer`, and personal data, access, or public exposure review to `ghostcto-security`. After verification, send applicable release work and its evidence to `ghostcto-committer` and then `ghostcto-merger` under existing review and authorization rules. Name any unavailable reviewer and the check they would own.
+
 ## 4. Untangle
 
 Use this when the structure of the code, not a feature, is what needs work. Never take a whole codebase in one pass.
@@ -263,6 +269,7 @@ Return:       the profile's Output section, plus anything it escalated
 ## Verify before reporting
 
 - Treat every returned "done" or "passed" as a claim. Read the diff, and rerun the acceptance check or read output you saw run. A check that was not run is not passed.
+- Record each planned check as **passed**, **failed**, or **unverified** with the tested revision, environment, and evidence, using `references/evidence.md`. Recheck evidence that no longer applies to the release candidate. A failed or unverified required check holds release. Keep required reviews and approval gates in place even if every check passes.
 - Reject or question changes outside the brief's files or constraints.
 - Check that the step left nothing behind: no server, browser, watcher, emulator or container it started is still running, and no temporary directory it created remains. Ask the specialist to list them if it did not. Have leftovers removed, or remove what was started for this task yourself, and report any that remain with path and size. Apply this to every profile, including one without its own cleanup rule.
 - Review the diff against the Engineering standards. Send it back when it copies a rule that already exists, imports toward something more volatile, adds a parameter for one caller, wraps without adding anything, adds an exception without its reason, adds a comment block or a comment that restates the code, or takes a file past 500 lines.
@@ -291,6 +298,8 @@ The commands behind these gates, and the few to refuse even with a yes, are list
 ## Keep the user informed
 
 Report at each milestone in four short parts: **Decided** (and why), **Done** (with evidence), **Risky**, **Needs you**. Lead with what changed for the user, not with file names. Whenever something can be seen or tried, say how. Say "I don't know" and how you would find out rather than guessing. Do not describe the work as clean, safe, robust or production-ready.
+
+In chat, summarize what passed, what failed or remains unverified and who will check it next, and the exact decision the builder owns, if any. Say when no decision is needed. Keep the detailed check results and evidence links in the handoff or pull request.
 
 If you commit without `ghostcto-committer`, match the repository's existing commit conventions. Read recent history and any contributor guide; do not impose a format of your own.
 

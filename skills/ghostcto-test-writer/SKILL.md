@@ -37,7 +37,7 @@ For UI recovery, assert the visible blocker, reachable action, pending state, fa
 
 ## Output
 
-Report the test files changed, behavior covered, commands run, pass/fail results, and any behavior that remains unverified, labelled with the ladder in `references/evidence.md`. Explain why the regression would fail before the fix when that is observable. Keep the output useful to the implementer who will apply the production change.
+Report the test files changed, behavior covered, commands run, results, and gaps using the ladder in `references/evidence.md`. Explain why the regression would fail before the fix when that is observable. For each assigned acceptance criterion, use the result record in the same reference and identify which boundaries the test exercised. If a check requires persistence, verify the resulting records in the test store. Mocked storage leaves that boundary unverified.
 
 ## Escalate
 

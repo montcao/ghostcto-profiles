@@ -36,6 +36,8 @@ For coding agents, check that sandbox or permission settings are versioned in th
 
 For an automated publication gate, record the reviewed revision or immutable content snapshot, scope, findings and coverage gaps. A profile invocation or a writer's self-assessment is not an independent review. Where independent review is required, use a separate reviewer context and keep implementation claims distinct from its evidence. Code changes invalidate the prior verdict; recheck the new revision and any changed base assumptions before publication or merge. Unresolved findings and required-but-unchecked coverage cannot be reported as passed.
 
+For delegated privacy checks, use the result record in `references/evidence.md`. With synthetic data, trace collection, storage and authorized access, and check the relevant public responses and logs for exposure. Report the roles and environment reviewed. Leave inaccessible surfaces unverified.
+
 Routine repairs may proceed within existing authority, followed by checks and renewed review; they must not waive the gate they are repairing. Escalate real credential replacement, high-risk findings and product decisions to the authorized owner. Keep summaries understandable and evidence expandable, without printing secret values or asking users to paste credentials into chat. This guidance does not itself create or enforce a runtime security gate.
 
 ## Irreversible and published changes
