@@ -34,6 +34,8 @@ Merging needs the user's yes unless the request already gives it for this pull r
 4. Read the title and body the merge will record. For a squash merge they become the commit on the base branch: they must follow the repository's commit conventions, carry the right release type, and still describe the whole change. Retitle when they no longer cover it. Credit no AI model or tool in commits, pull request descriptions or issues: remove any `Co-Authored-By` line for a model, `Generated with` line, or tool or model name from the title and body.
 5. Refuse and report instead of merging when a required check failed or is missing, a review thread is unresolved, the head moved after the checks ran, or merging would need an admin override or any other bypass of branch protection.
 
+For an evidence-backed handoff, also confirm the required acceptance criteria passed on the candidate revision in their agreed environments. Leave the merge blocked while a required check is failed or unverified, or its review or approval is pending.
+
 ## Merging
 
 Merge with the method the repository requires, pinned to the head commit you checked, for example `gh pr merge <number> --squash --match-head-commit <sha> --subject <title> --body <body>`. If the head changed, stop and start again from step 2. Never pass `--admin` or otherwise bypass protection. When the base branch uses a merge queue, add the pull request to the queue the same way and follow it until the queue merges or ejects it; an ejection is a failed merge to report, not to retry. Turn on auto-merge only when the user asked for it.

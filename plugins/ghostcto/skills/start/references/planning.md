@@ -22,28 +22,24 @@ List every unknown that could change the plan. Put each in one of two groups.
 
 Settle the facts first, because a fact often removes a decision. When a fact cannot be found (no access, no running service), turn it into a decision: "I could not reach the database. Should I plan without it, or will you give me access?"
 
-## 3. Ask the decisions in rounds
+## 3. Ask the decisions one at a time
 
-Order the decisions by what depends on what. A decision is ready when no other open decision changes its answer. The ready decisions are the current round.
+Order the decisions by what depends on what. A decision is ready when no other open decision changes its answer. Ask the ready decision that blocks the most.
 
-- Ask the whole round in one message, numbered, at most five questions.
-- Give each question its options, your recommended answer, and the reason in one clause.
+- Ask one question per message. A person new to software answers one plain question more easily than a numbered list.
+- Give the question its options in plain words, your recommended answer, and the reason in one clause.
 - Word the question so that "yes" accepts your recommendation.
-- If a question can only be answered after another one in this round, hold it for the next round.
-- After the answers, find the decisions that became ready and ask them as the next round. Ask a second round only for decisions the first round unlocked; otherwise go to the plan.
+- After the answer, ask the next ready decision. Decisions the answer settled or made irrelevant are dropped.
+- Ask at most five questions before the plan. Take your recommendation for any decision still open after that, and list it as an assumption the user can change.
 - Stop asking when no decision is open. Write down every remaining unknown you chose a default for, as an assumption in the plan.
-- If the user says "you decide", take your recommendations and record each one as an assumption.
+- If the user says "you decide" or "I don't know", take your recommendation, say in one line what you chose, record it as an assumption, and move on.
 
-Round template:
+Question template:
 
 ```
-1. <Short title>. <The question, with the options in plain words.>
-   Recommended: <answer>, because <reason>.
-
-2. <Short title>. <...>
-   Recommended: <answer>, because <reason>.
-
-Reply "yes" to accept every recommendation, or give the number and your answer.
+<The question, with the options in plain words.>
+Recommended: <answer>, because <reason>.
+Reply "yes" to accept, or tell me what you'd prefer.
 ```
 
 Ask nothing that does not change the plan. "Which colour do you like?" is not a question for a plan that has no design step.
@@ -165,6 +161,21 @@ Slice 2: one fixed slot can be booked
 ```
 
 These criteria go into the brief's Acceptance line. A change to a test, a check, a threshold or a suppression made to reach a pass is reported on its own line, and is sent back unless the plan allowed it.
+
+### Example: a first waitlist
+
+Agree on these outcomes before implementation. Use synthetic email addresses in an authorized local or preview environment with the real signup path and an isolated instance of the intended storage. Use an authorized read of that store to verify results.
+
+| Criterion | What counts as passing | Evidence owner |
+| --- | --- | --- |
+| Valid signup | Submit a fresh valid email through the form. The page confirms success and a separate read of the test store finds exactly one matching record. | `ghostcto-web-specialist` |
+| Invalid signup | Submit an empty and a malformed email. The form explains how to correct each input. Send both to the server through the normal integration test boundary and verify it rejects them and stores neither. | `ghostcto-test-writer` |
+| Duplicate signup | Submit the same address twice and check the agreed user-visible response. Read the store and confirm just one matching record. Cover overlapping submissions if the feature can receive them. | `ghostcto-test-writer` |
+| Personal data | Identify what is collected, where it goes, and who can read it. Verify a visitor cannot read stored emails and that public responses and application logs do not expose submitted addresses or storage credentials. Record any unreviewed surfaces. | `ghostcto-security` |
+| Mobile | At a representative narrow viewport, fill and submit the actual form. The label, input, button, error and success feedback remain visible and usable without horizontal scrolling. | `ghostcto-web-designer` |
+| Keyboard | With the keyboard alone, reach the labeled field and submit control with visible focus, submit invalid input, correct it, and reach confirmation. | `ghostcto-web-designer` |
+
+Keep test evidence free of real personal data. Get the builder's explicit approval before opening collection to real visitors or making the site public. Explain what information will be collected, where it will be stored, and who can access it.
 
 ## 8. Write a rollback plan
 

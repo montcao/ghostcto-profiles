@@ -58,6 +58,18 @@ Task outcomes follow the same scale:
 - **done, unverified**: the work is finished but a check is missing or below level 4; say which and why;
 - **blocked**: name what would unblock it.
 
+### Record acceptance results
+
+Use one record per criterion in the handoff:
+
+| Criterion | Status | Tested revision | Environment | Evidence or next check |
+| --- | --- | --- | --- | --- |
+| Number and outcome from the approved plan | Passed, failed, or unverified | Commit SHA, build ID, or immutable snapshot | Local, preview, or production and relevant storage, browser, viewport, or user role | Command or steps, observed result and artifact link, or the gap and its owner |
+
+- **Passed** means evidence for this revision and environment meets the criterion. **Failed** means the observed result conflicts with it.
+- **Unverified** means evidence is missing, skipped, stale, or from a substitute that does not exercise the required boundary. Retain the older or partial evidence with its own scope, and name the next check and who owns it.
+- When a revision or relevant environment changes, recheck affected criteria before using them for a release decision. Keep required reviews and human approvals recorded separately from test results.
+
 ## 5. Claims versus verified results
 
 - Never cite a command you did not run, or whose output was not supplied. Never quote output with its errors removed.

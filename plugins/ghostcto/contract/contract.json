@@ -40,6 +40,15 @@
       ]
     },
     {
+      "id": "issue-writer",
+      "name": "Issue Writer",
+      "category": "Communication",
+      "skills": [
+        "ghostcto:issue-writer",
+        "ghostcto-issue-writer"
+      ]
+    },
+    {
       "id": "pr-summarizer",
       "name": "PR Summarizer",
       "category": "Communication",
